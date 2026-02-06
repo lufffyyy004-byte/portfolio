@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF7F0;
+            --dark: #1a1a1a;
+            --accent: #D4571E;
+            --blue: #2B5F75;
+            --sage: #7A9B76;
+            --border: #e0ddd4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 8rem 4rem 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-content h1 .accent {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease 0.4s backwards;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--blue), var(--sage));
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-container::before {
+            content: 'AR';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--cream);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .floating-badge h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-badge p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 4rem;
+            background: white;
+        }
+
+        .section-header {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-category h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--blue);
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-level {
+            width: 60px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .skill-level::after {
+            content: '';
+            display: block;
+            height: 100%;
+            background: var(--accent);
+            width: var(--level, 80%);
+        }
+
+        /* Education Section */
+        .education {
+            padding: 6rem 4rem;
+            background: var(--cream);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--cream);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--blue);
+        }
+
+        .timeline-content h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .year {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .gpa {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--cream);
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 4rem;
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: var(--cream);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, var(--blue), var(--sage));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: attr(data-number);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .project-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 0.8rem;
+            background: white;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 6rem 4rem;
+            background: var(--cream);
+        }
+
+        .experience-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 2.5rem;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transform: translateX(10px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-header h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-header .company {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .experience-header .duration {
+            color: var(--accent);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+
+        .experience-card li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #666;
+        }
+
+        .experience-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 4rem;
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        .contact .section-header {
+            color: var(--cream);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .contact-links {
+            list-style: none;
+        }
+
+        .contact-links li {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-links a {
+            color: var(--cream);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 4rem;
+            background: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #999;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--cream);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 6rem 2rem 4rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .about-grid,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                font-size: 2rem;
+            }
+
+            .about,
+            .education,
+            .projects,
+            .experience,
+            .contact {
+                padding: 4rem 2rem;
+            }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Alex Rivera</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Computer Science Student & <span class="accent">Creative Developer</span></h1>
+            <p>Passionate about building innovative solutions at the intersection of technology and design. Currently pursuing a degree in Computer Science while exploring AI, web development, and software engineering.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-container"></div>
+            <div class="floating-badge">
+                <h3>3.8</h3>
+                <p>Current GPA</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about reveal">
+        <h2 class="section-header">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Hey there! I'm Alex, a junior at State University studying Computer Science with a minor in Mathematics. I'm deeply fascinated by how technology can solve real-world problems and create meaningful user experiences.</p>
+                <p>When I'm not coding, you'll find me contributing to open-source projects, participating in hackathons, or exploring the latest developments in machine learning and AI. I'm particularly interested in full-stack development and building accessible, user-friendly applications.</p>
+                <p>I believe in continuous learning and am always looking for opportunities to expand my skill set and collaborate with like-minded individuals who are passionate about technology.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming</h3>
+                    <ul>
+                        <li>Python <span class="skill-level" style="--level: 90%"></span></li>
+                        <li>JavaScript <span class="skill-level" style="--level: 85%"></span></li>
+                        <li>Java <span class="skill-level" style="--level: 80%"></span></li>
+                        <li>C++ <span class="skill-level" style="--level: 75%"></span></li>
+                        <li>SQL <span class="skill-level" style="--level: 80%"></span></li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Technologies</h3>
+                    <ul>
+                        <li>React <span class="skill-level" style="--level: 85%"></span></li>
+                        <li>Node.js <span class="skill-level" style="--level: 80%"></span></li>
+                        <li>Git <span class="skill-level" style="--level: 90%"></span></li>
+                        <li>Docker <span class="skill-level" style="--level: 70%"></span></li>
+                        <li>MongoDB <span class="skill-level" style="--level: 75%"></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education reveal">
+        <h2 class="section-header">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <p class="year">2022 - 2026 (Expected)</p>
+                    <p><strong>State University</strong></p>
+                    <p>Relevant Coursework: Data Structures & Algorithms, Database Systems, Operating Systems, Web Development, Machine Learning, Software Engineering, Computer Networks, Artificial Intelligence</p>
+                    <span class="gpa">GPA: 3.8/4.0</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Minor in Mathematics</h3>
+                    <p class="year">2023 - 2026 (Expected)</p>
+                    <p><strong>State University</strong></p>
+                    <p>Focused on Linear Algebra, Discrete Mathematics, Probability & Statistics, and Computational Mathematics to strengthen analytical and problem-solving skills.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>High School Diploma</h3>
+                    <p class="year">2018 - 2022</p>
+                    <p><strong>Lincoln High School</strong></p>
+                    <p>Graduated Summa Cum Laude. National Honor Society Member. AP Computer Science, AP Calculus BC, AP Physics.</p>
+                    <span class="gpa">GPA: 3.95/4.0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects reveal">
+        <h2 class="section-header">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image" data-number="01">
+                    <span class="project-tag">Web App</span>
+                </div>
+                <div class="project-content">
+                    <h3>TaskFlow - Project Management Tool</h3>
+                    <p>A collaborative project management application built with React and Node.js. Features real-time updates, drag-and-drop task boards, team collaboration tools, and detailed analytics.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Socket.io</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" data-number="02">
+                    <span class="project-tag">Machine Learning</span>
+                </div>
+                <div class="project-content">
+                    <h3>SentimentAI - Text Analysis Tool</h3>
+                    <p>Machine learning model for sentiment analysis on social media posts. Achieved 87% accuracy using natural language processing and neural networks. Includes web interface for real-time analysis.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">NLP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" data-number="03">
+                    <span class="project-tag">Mobile App</span>
+                </div>
+                <div class="project-content">
+                    <h3>Campus Navigator</h3>
+                    <p>React Native mobile application helping students navigate the university campus. Features include building locations, class schedules, real-time bus tracking, and dining hall menus.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Google Maps API</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" data-number="04">
+                    <span class="project-tag">Game Dev</span>
+                </div>
+                <div class="project-content">
+                    <h3>Pixel Quest - 2D Platformer</h3>
+                    <p>A retro-style 2D platformer game built with Python and Pygame. Features multiple levels, power-ups, enemy AI, and a level editor. Winner of the University Game Jam 2024.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pygame</span>
+                        <span class="tech-tag">OOP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience reveal">
+        <h2 class="section-header">Experience</h2>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3>Software Engineering Intern</h3>
+                        <p class="company">TechCorp Inc.</p>
+                    </div>
+                    <div class="duration">
+                        <p>June 2024 - Aug 2024</p>
+                        <p>Remote</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>Developed and maintained RESTful APIs using Node.js and Express, serving over 10,000 daily active users</li>
+                    <li>Implemented automated testing suite reducing bug reports by 35%</li>
+                    <li>Collaborated with cross-functional teams to design and deploy new features</li>
+                    <li>Optimized database queries resulting in 40% improvement in response times</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3>Research Assistant</h3>
+                        <p class="company">AI Research Lab, State University</p>
+                    </div>
+                    <div class="duration">
+                        <p>Jan 2024 - Present</p>
+                        <p>On Campus</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>Assisting Professor Dr. Jane Smith in machine learning research focused on computer vision</li>
+                    <li>Implemented and tested various neural network architectures for image classification tasks</li>
+                    <li>Co-authored research paper submitted to CVPR 2025</li>
+                    <li>Managed dataset preparation and preprocessing for training models</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3>Web Development Teaching Assistant</h3>
+                        <p class="company">State University CS Department</p>
+                    </div>
+                    <div class="duration">
+                        <p>Sep 2023 - Dec 2024</p>
+                        <p>On Campus</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>Conducted weekly lab sessions for 30+ students in Web Development course</li>
+                    <li>Provided one-on-one tutoring and code reviews for student projects</li>
+                    <li>Graded assignments and exams, maintaining detailed feedback for student improvement</li>
+                    <li>Created supplementary learning materials and video tutorials</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3>Freelance Web Developer</h3>
+                        <p class="company">Self-Employed</p>
+                    </div>
+                    <div class="duration">
+                        <p>May 2023 - Present</p>
+                        <p>Remote</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>Built responsive websites for local businesses and non-profit organizations</li>
+                    <li>Managed full project lifecycle from client consultation to deployment and maintenance</li>
+                    <li>Implemented SEO best practices resulting in 50% increase in organic traffic for clients</li>
+                    <li>Maintained 100% client satisfaction rate with 8+ completed projects</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact reveal">
+        <h2 class="section-header">Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Let's Connect</h3>
+                <p style="margin-bottom: 2rem;">I'm always interested in hearing about new opportunities, collaborations, or just having a chat about technology and innovation.</p>
+                <ul class="contact-links">
+                    <li><a href="mailto:alex.rivera@email.com">📧 alex.rivera@email.com</a></li>
+                    <li><a href="tel:+15551234567">📱 (555) 123-4567</a></li>
+                    <li><a href="#">📍 San Francisco, CA</a></li>
+                    <li><a href="https://linkedin.com/in/alexrivera" target="_blank">💼 LinkedIn Profile</a></li>
+                    <li><a href="https://github.com/alexrivera" target="_blank">💻 GitHub Portfolio</a></li>
+                </ul>
+            </div>
+            <form class="contact-form" onsubmit="return handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/alexrivera" target="_blank" title="GitHub">⚡</a>
+            <a href="https://linkedin.com/in/alexrivera" target="_blank" title="LinkedIn">💼</a>
+            <a href="https://twitter.com/alexrivera" target="_blank" title="Twitter">🐦</a>
+            <a href="mailto:alex.rivera@email.com" title="Email">📧</a>
+        </div>
+        <p>&copy; 2026 Alex Rivera. Designed & Built with passion.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message! This is a demo portfolio, so the form doesn\'t actually submit, but in a real scenario, this would send your message.');
+            e.target.reset();
+            return false;
+        }
+
+        // Add active state to navigation on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
